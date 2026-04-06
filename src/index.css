@@ -1,1 +1,156 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap");
+
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+:root {
+  --primary: #1f1f27;
+  --secondary: #81869a;
+  --tertiary: #c0c2cb;
+  --accent: #31a0f0;
+  --invalid: #d23939;
+
+  --button: #31A0F0;
+  --button-hover:#1990e5;
+  --button-press: #148adf;
+  --button-disable: #c0c2cb;
+
+  --inverse-primary: #ffffff;
+  --background-light-gray: #f5f5f5;
+  --background-white: #ffffff;
+
+  --radius: 0.5rem;
+}
+
+@theme inline {
+  --font-sans: "Inter", sans-serif;
+
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-tertiary: var(--tertiary);
+  --color-accent: var(--accent);
+
+  --color-fill: color-mix(in srgb, var(--primary) 5%, transparent);
+  --color-stroke: color-mix(in srgb, var(--primary) 8%, transparent);
+  --color-stroke-2: color-mix(in srgb, var(--primary) 16%, transparent);
+  --color-accent-trancperancy: color-mix(
+    in srgb,
+    var(--accent) 10%,
+    transparent
+  );
+  --color-invalid: var(--invalid);
+
+  --color-primary-button-default: var(--button);
+  --color-primary-button-hover: var(--button-hover);
+  --color-primary-button-press: var(--button-press);
+  --color-primary-button-disable: var(--button-disable);
+
+  --color-secondary-button-default: color-mix(
+    in srgb,
+    var(--button) 10%,
+    transparent
+  );
+  --color-secondary-button-hover: color-mix(
+    in srgb,
+    var(--button) 15%,
+    transparent
+  );
+  --color-secondary-button-press: color-mix(
+    in srgb,
+    var(--button) 20%,
+    transparent
+  );
+  --color-secondary-button-disable: color-mix(
+    in srgb,
+    var(--button-disable) 15%,
+    transparent
+  );
+
+  --color-inverse-primary: var(--inverse-primary);
+
+  --color-background-light-gray: var(--background-light-gray);
+  --color-background-white: var(--background-white);
+
+  --text-mid: 0.875rem;
+  --text-mid--line-height: 1.6;
+  --text-mid--font-weight: 400;
+
+  --text-button: 0.875rem;
+  --text-button--line-height: 1;
+  --text-button--font-weight: 500;
+
+  --text-subtitle: 0.875rem;
+  --text-subtitle--line-height: 1;
+  --text-subtitle--font-weight: 400;
+
+  --text-default-button: 0.875rem;
+  --text-default-button--line-height: 1;
+  --text-default-button--font-weight: 400;
+
+  --text-footnote: 0.813rem;
+  --text-footnote--line-height: 1;
+  --text-footnote--font-weight: 500;
+
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1;
+  --text-caption--font-weight: 400;
+
+  --text-title: 0.938rem;
+  --text-title--line-height: 1;
+  --text-title--font-weight: 400;
+
+  --text-tag: 0.75rem;
+  --text-tag--line-height: 1;
+  --text-tag--font-weight: 500;
+
+  --text-h2: 1.5rem;
+  --text-h2--line-height: 1.2;
+  --text-h2--font-weight: 500;
+
+  --text-large: 0.938rem;
+  --text-large--line-height: 1.6;
+  --text-large--font-weight: 400;
+
+  --text-h1: 2rem;
+  --text-h1--line-height: 1.2;
+  --text-h1--font-weight: 500;
+
+  --text-text-semibold: 0.938rem;
+  --text-text-semibold--line-height: 1;
+  --text-text-semibold--font-weight: 600;
+
+  --text-text-small: 0.75rem;
+  --text-text-small--line-height: 1.6;
+  --text-text-small--font-weight: 400;
+
+  --text-h3: 1.25rem;
+  --text-h3--line-height: 1.2;
+  --text-h3--font-weight: 500;
+
+  --text-title-medium: 0.938rem;
+  --text-title-medium--line-height: 1;
+  --text-title-medium--font-weight: 500;
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+  body {
+    @apply bg-background-light-gray text-primary;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
