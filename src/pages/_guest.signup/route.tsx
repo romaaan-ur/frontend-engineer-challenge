@@ -32,10 +32,11 @@ export default function SignUpPage() {
   }
 
   function parseErrors(errors: string[]) {
+    console.log("errors", {errors}, errors.includes("invalid password"))
     if (errors.includes("email already registered")) {
       handleExistEmail();
     }
-    if (errors.includes("invalid password")) {
+    if (errors.some(error => error.includes("invalid password"))) {
       handleStrongPassword();
     }
   }

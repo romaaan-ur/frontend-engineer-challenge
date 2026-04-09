@@ -60,7 +60,7 @@ export function SignUpForm({ form, ...props }: Props) {
         />
       </div>
 
-      <Button type="submit" className="w-full mt-8">
+      <Button disabled={props.loading} type="submit" className="w-full mt-8">
         Зарегистрироваться
       </Button>
     </form>
