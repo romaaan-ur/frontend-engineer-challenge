@@ -1,22 +1,17 @@
-import { Controller, useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
+import { Controller, type UseFormReturn } from "react-hook-form";
 
-import {
-  formSchema,
-  type ResetPasswordFormValues,
-} from "../model/reset-password.schema";
+import { type ResetPasswordFormValues } from "../model/reset-password.schema";
 
 import { FormGroup } from "@/shared/ui/field";
 import { Button } from "@/shared/ui/button";
 import { PasswordField } from "@/entities/auth";
 
 interface Props {
+  form: UseFormReturn<ResetPasswordFormValues>;
   onSubmit: (values: ResetPasswordFormValues) => void;
 }
 
-export function ResetPasswordForm(props: Props) {
-  const form = useForm({ resolver: zodResolver(formSchema) });
-
+export function ResetPasswordForm({ form, ...props }: Props) {
   return (
     <form noValidate onSubmit={form.handleSubmit(props.onSubmit)}>
       <FormGroup className="gap-6">
@@ -41,7 +36,10 @@ export function ResetPasswordForm(props: Props) {
               {...field}
               label="Повторите пароль"
               placeholder="Повторите пароль"
-              invalid={fieldState.invalid || form.formState.errors.confirmPassword?.type === "custom"}
+              invalid={
+                fieldState.invalid ||
+                form.formState.errors.confirmPassword?.type === "custom"
+              }
               error={fieldState.error}
             />
           )}

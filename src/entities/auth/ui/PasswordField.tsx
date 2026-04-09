@@ -28,6 +28,7 @@ export function PasswordField({invalid, ...props}: Props) {
           <Input
             {...props}
             aria-invalid={invalid}
+            id={props.name}
             type={showPassword ? "text" : "password"}
           />
         </InputGroup>
