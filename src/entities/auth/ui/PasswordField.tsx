@@ -1,3 +1,5 @@
+"use client";
+
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/shared/ui/field";
 import { EyeClose, EyeOpen } from "@/shared/ui/icon";
 import { Input } from "@/shared/ui/input";
@@ -11,7 +13,7 @@ interface Props extends React.ComponentProps<"input"> {
   label: ReactNode;
 }
 
-export function PasswordField(props: Props) {
+export function PasswordField({invalid, ...props}: Props) {
   const [showPassword, setShowPassword] = useState(false);
 
   function onShowPassword() {
@@ -20,12 +22,12 @@ export function PasswordField(props: Props) {
 
   return (
     <FieldGroup>
-      <Field data-invalid={props.invalid} variant="infold">
+      <Field data-invalid={invalid} variant="infold">
         <InputGroup>
           <FieldLabel htmlFor={props.name}>{props.label}</FieldLabel>
           <Input
             {...props}
-            aria-invalid={props.invalid}
+            aria-invalid={invalid}
             type={showPassword ? "text" : "password"}
           />
         </InputGroup>
@@ -41,7 +43,7 @@ export function PasswordField(props: Props) {
           )}
         </InputGroupAddon>
       </Field>
-      {props.invalid && <FieldError errors={[props.error]} />}
+      {invalid && <FieldError errors={[props.error]} />}
     </FieldGroup>
   );
 }

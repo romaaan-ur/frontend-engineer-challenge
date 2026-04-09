@@ -1,0 +1,6 @@
+mutation ForgotPassword($email: String!) {
+  requestPasswordReset(email: $email) {
+    success
+    token
+  }
+}

@@ -10,16 +10,16 @@ interface Props extends React.ComponentProps<"input"> {
   label: ReactNode;
 }
 
-export function EmailField(props: Props) {
+export function EmailField({invalid, ...props}: Props) {
   return (
     <FieldGroup>
-      <Field data-invalid={props.invalid} variant="infold">
+      <Field data-invalid={invalid} variant="infold">
         <InputGroup>
           <FieldLabel htmlFor={props.name}>{props.label}</FieldLabel>
-          <Input {...props} aria-invalid={props.invalid} />
+          <Input {...props} id={props.name} aria-invalid={invalid} />
         </InputGroup>
       </Field>
-      {props.invalid && <FieldError errors={[props.error]} />}
+      {invalid && <FieldError errors={[props.error]} />}
     </FieldGroup>
   );
 }

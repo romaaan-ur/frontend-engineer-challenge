@@ -29,7 +29,8 @@
       "@/entities/*": ["./src/entities/*"],
       "@/features/*": ["./src/features/*"],
       "@/pages/*": ["./src/pages/*"]
-    }
+    },
+     "rootDirs": [".", "./.react-router/types"]
   },
-  "include": ["src"]
+  "include": ["src", ".react-router/types/**/*"],
 }

@@ -11,19 +11,14 @@ import { Button } from "@/shared/ui/button";
 import { PasswordField } from "@/entities/auth";
 
 interface Props {
-  onSubmit: () => void;
+  onSubmit: (values: ResetPasswordFormValues) => void;
 }
 
 export function ResetPasswordForm(props: Props) {
   const form = useForm({ resolver: zodResolver(formSchema) });
 
-  function onSubmit(values: ResetPasswordFormValues) {
-    console.log("onSubmit:", { values });
-    props.onSubmit();
-  }
-
   return (
-    <form noValidate onSubmit={form.handleSubmit(onSubmit)}>
+    <form noValidate onSubmit={form.handleSubmit(props.onSubmit)}>
       <FormGroup className="gap-6">
         <Controller
           name="password"
@@ -46,7 +41,7 @@ export function ResetPasswordForm(props: Props) {
               {...field}
               label="Повторите пароль"
               placeholder="Повторите пароль"
-              invalid={fieldState.invalid}
+              invalid={fieldState.invalid || form.formState.errors.confirmPassword?.type === "custom"}
               error={fieldState.error}
             />
           )}

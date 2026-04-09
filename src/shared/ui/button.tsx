@@ -14,7 +14,8 @@ const buttonVariants = cva(
           "text-inverse-primary bg-primary-button-default hover:bg-primary-button-hover active:bg-primary-button-press disabled:bg-primary-button-disable",
         "secondary-main":
           "text-accent bg-secondary-button-default hover:bg-secondary-button-hover active:bg-secondary-button-press disabled:bg-secondary-button-disable disabled:text-tertiary",
-        link: "bg--transparent text-primary-button-default",
+        link: "bg-transparent text-primary-button-default",
+        ghost: "bg-transparent",
       },
       size: {
         default:

@@ -20,6 +20,8 @@
   --background-light-gray: #f5f5f5;
   --background-white: #ffffff;
 
+  --profit-plus: #1DBE2D;
+
   --radius: 0.5rem;
 }
 
@@ -71,6 +73,8 @@
 
   --color-background-light-gray: var(--background-light-gray);
   --color-background-white: var(--background-white);
+
+  --color-profit-plus: var(--profit-plus);
 
   --text-mid: 0.875rem;
   --text-mid--line-height: 1.6;
@@ -152,5 +156,12 @@
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;
+  }
+}
+
+@layer utilities {
+  input:-webkit-autofill {
+    @apply text-black;
+    -webkit-box-shadow: 0 0 0px 1000px white inset;
   }
 }

@@ -1,28 +1,19 @@
-import { Controller, useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
+import { Controller, type UseFormReturn } from "react-hook-form";
 
-import {
-  formSchema,
-  type ForgotPasswordFormValues,
-} from "../model/forgot-password.schema";
+import { type ForgotPasswordFormValues } from "../model/forgot-password.schema";
 
 import { Button } from "@/shared/ui/button";
 import { EmailField } from "@/entities/auth";
 
 interface Props {
-  onSubmit: () => void;
+  form: UseFormReturn<ForgotPasswordFormValues>;
+  loading: boolean;
+  onSubmit: (values: ForgotPasswordFormValues) => void;
 }
 
-export function ForgotPasswordForm(props: Props) {
-  const form = useForm({ resolver: zodResolver(formSchema) });
-
-  function onSubmit(values: ForgotPasswordFormValues) {
-    console.log("onSubmit:", { values });
-    props.onSubmit();
-  }
-
+export function ForgotPasswordForm({ form, ...props }: Props) {
   return (
-    <form noValidate onSubmit={form.handleSubmit(onSubmit)}>
+    <form noValidate onSubmit={form.handleSubmit(props.onSubmit)}>
       <Controller
         name="email"
         control={form.control}
@@ -36,7 +27,11 @@ export function ForgotPasswordForm(props: Props) {
           />
         )}
       />
-      <Button variant="secondary-main" className="w-full mt-8">
+      <Button
+        disabled={props.loading}
+        variant="secondary-main"
+        className="w-full mt-8"
+      >
         Восстановить пароль
       </Button>
     </form>

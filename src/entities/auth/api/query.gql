@@ -1,0 +1,19 @@
+query Me {
+  me {
+    email
+    id
+    status
+  }
+}
+
+mutation RefreshToken($refreshToken: String!) {
+  refreshToken(refreshToken: $refreshToken) {
+    accessToken
+    refreshToken
+  }
+}
+
+
+mutation Logout($refreshToken: String!) {
+  logout(refreshToken: $refreshToken)
+}

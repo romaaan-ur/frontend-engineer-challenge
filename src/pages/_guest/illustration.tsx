@@ -134,7 +134,7 @@ export function Illustration() {
           filterUnits="userSpaceOnUse"
           colorInterpolationFilters="sRGB"
         >
-          <feFlood flood-opacity="0" result="BackgroundImageFix" />
+          <feFlood floodOpacity="0" result="BackgroundImageFix" />
           <feBlend
             mode="normal"
             in="SourceGraphic"
@@ -267,7 +267,7 @@ export function Illustration() {
           gradientUnits="userSpaceOnUse"
         >
           <stop stopColor="#4262FB" />
-          <stop offset="1" stop-color="#4E6CFD" />
+          <stop offset="1" stopColor="#4E6CFD" />
         </linearGradient>
         <linearGradient
           id="paint1_linear_1333_20013"
@@ -277,7 +277,7 @@ export function Illustration() {
           y2="8"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4262FB" />
+          <stop stopColor="#4262FB" />
           <stop offset="1" stopColor="#4E6CFD" />
         </linearGradient>
         <radialGradient
@@ -299,7 +299,7 @@ export function Illustration() {
           gradientUnits="userSpaceOnUse"
           gradientTransform="translate(272 240) rotate(90) scale(240)"
         >
-          <stop stop-color="white" />
+          <stop stopColor="white" />
           <stop offset="1" stopColor="white" stopOpacity="0" />
         </radialGradient>
         <linearGradient
@@ -310,7 +310,7 @@ export function Illustration() {
           y2="480"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="white" />
+          <stop stopColor="white" />
           <stop offset="1" stopColor="white" stopOpacity="0.75" />
         </linearGradient>
         <linearGradient

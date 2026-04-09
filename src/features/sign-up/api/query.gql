@@ -1,0 +1,7 @@
+mutation SignUp($email: String!, $password: String!) {
+  register(email: $email, password: $password) {
+    email
+    id
+    status
+  }
+}

@@ -1,24 +1,21 @@
 "use client";
 
-import { Controller, useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
+import { Controller, type UseFormReturn } from "react-hook-form";
 
-import { formSchema, type SignUpFormValues } from "../model/signup.schema";
+import { type SignUpFormValues } from "../model/signup.schema";
 
 import { EmailField, PasswordField } from "@/entities/auth";
 import { Button } from "@/shared/ui/button";
 
-export function SignUpForm() {
-  const form = useForm({
-    resolver: zodResolver(formSchema),
-  });
+interface Props {
+  form: UseFormReturn<SignUpFormValues>;
+  loading: boolean;
+  onSubmit: (values: SignUpFormValues) => void;
+}
 
-  function onSubmit(values: SignUpFormValues) {
-    console.log("values", { values });
-  }
-
+export function SignUpForm({ form, ...props }: Props) {
   return (
-    <form noValidate onSubmit={form.handleSubmit(onSubmit)}>
+    <form noValidate onSubmit={form.handleSubmit(props.onSubmit)}>
       <div className="flex flex-col gap-6">
         <Controller
           name="email"
@@ -42,7 +39,7 @@ export function SignUpForm() {
               {...field}
               label="Пароль"
               placeholder="Введите пароль"
-              invalid={fieldState.invalid}
+              invalid={fieldState.invalid || form.formState.errors.confirmPassword?.type === "custom"}
               error={fieldState.error}
             />
           )}

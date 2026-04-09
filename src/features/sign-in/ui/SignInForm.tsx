@@ -1,22 +1,19 @@
 "use client";
 
-import { Controller, useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { formSchema, type SignInFormValues } from "../model/signin.schema";
+import { Controller, type UseFormReturn } from "react-hook-form";
+import { type SignInFormValues } from "../model/signin.schema";
 import { Button } from "@/shared/ui/button";
 import { EmailField, PasswordField } from "@/entities/auth";
 
-export function SignInForm() {
-  const form = useForm({
-    resolver: zodResolver(formSchema),
-  });
+interface Props {
+  form: UseFormReturn<SignInFormValues>;
+  loading: boolean;
+  onSubmit: (values: SignInFormValues) => void;
+}
 
-  function onSubmit(values: SignInFormValues) {
-    console.log("values", { values });
-  }
-
+export function SignInForm({ form, ...props }: Props) {
   return (
-    <form noValidate onSubmit={form.handleSubmit(onSubmit)}>
+    <form noValidate onSubmit={form.handleSubmit(props.onSubmit)}>
       <div className="flex flex-col gap-6">
         <Controller
           name="email"
@@ -47,7 +44,7 @@ export function SignInForm() {
         />
       </div>
 
-      <Button type="submit" className="w-full mt-8">
+      <Button disabled={props.loading} type="submit" className="w-full mt-8">
         Войти
       </Button>
     </form>

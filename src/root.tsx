@@ -1,6 +1,9 @@
 import type { PropsWithChildren } from "react";
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
 
+import { ApolloProvider } from "@apollo/client/react";
+import { apolloClient } from "@/shared/api/graphql/client";
+
 import "./index.css";
 
 export function Layout(props: PropsWithChildren) {
@@ -33,9 +36,11 @@ export function Layout(props: PropsWithChildren) {
         <Links />
       </head>
       <body>
-        {props.children}
-        <ScrollRestoration />
-        <Scripts />
+        <ApolloProvider client={apolloClient}>
+          {props.children}
+          <ScrollRestoration />
+          <Scripts />
+        </ApolloProvider>
       </body>
     </html>
   );

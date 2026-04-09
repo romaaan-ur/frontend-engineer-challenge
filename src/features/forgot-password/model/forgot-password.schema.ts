@@ -1,10 +1,8 @@
+import { emailFieldValidation } from "@/entities/auth";
 import { z } from "zod";
 
 export const formSchema = z.object({
-  email: z
-    .string()
-    .nonempty({ message: "Введите email" })
-    .email({ message: "Некорректный формат email" }),
+  email: emailFieldValidation
 });
 
 export type ForgotPasswordFormValues = z.infer<typeof formSchema>;

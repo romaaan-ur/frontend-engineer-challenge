@@ -9,8 +9,8 @@ export function ArrowLeft(props: React.ComponentProps<"svg">) {
       {...props}
     >
       <path
-        fill-rule="evenodd"
-        clip-rule="evenodd"
+        fillRule="evenodd"
+        clipRule="evenodd"
         d="M3.94369 11.9906L13.9719 1.97291L12.0284 0.0273438L1.0284 11.0158L0.0566406 11.9865L1.02636 12.9593L12.0033 23.9709L13.9509 22.0294L3.94369 11.9906Z"
       />
     </svg>

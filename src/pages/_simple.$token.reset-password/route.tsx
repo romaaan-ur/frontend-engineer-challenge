@@ -2,18 +2,19 @@ import { useState } from "react";
 import { ResetPassword } from "./ResetPassword";
 import { ResetPasswordStatus } from "./ResetPasswordStatus";
 import { useNavigate } from "react-router";
+import { paths } from "@/shared/lib/paths";
 
 export default function ResetPasswordPage() {
   const navigate = useNavigate();
 
   const [resetPasswordStatus, setResetPassword] = useState<boolean>();
 
-  function onResetPassword() {
+  async function onResetPassword() {
     setResetPassword(true);
   }
 
   function onBack() {
-    navigate("/signin");
+    navigate(paths.signin);
   }
 
   function onReply() {

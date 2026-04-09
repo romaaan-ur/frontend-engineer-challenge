@@ -1,24 +1,24 @@
 import { useState } from "react";
 import { ForgotPassword } from "./ForgotPassword";
-import { RecoveryPasswordSuccess } from "./ForgotPasswordSuccess";
+import { RecoveryPasswordStatus } from "./ForgotPasswordStatus";
 import { useNavigate } from "react-router";
 
 export default function RecoveryPasswordPage() {
   const navigate = useNavigate();
 
-  const [sendEmail, setSendEmail] = useState(false);
+  const [resetPasswordToken, setResetPasswordToken] = useState<string>();
 
-  function onSendEmail() {
-    setSendEmail(true);
+  function onSendEmail(token: string) {
+    setResetPasswordToken(token);
   }
 
   function onBack() {
     navigate("/signin");
   }
 
-  return !sendEmail ? (
+  return !resetPasswordToken ? (
     <ForgotPassword onSendEmail={onSendEmail} />
   ) : (
-    <RecoveryPasswordSuccess onBack={onBack} />
+    <RecoveryPasswordStatus resetToken={resetPasswordToken} onBack={onBack} />
   );
 }
